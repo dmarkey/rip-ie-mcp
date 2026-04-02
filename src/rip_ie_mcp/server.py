@@ -134,7 +134,7 @@ async def _fetch_detail(notice_id: int) -> dict:
 
     import json
     data = json.loads(match.group(1))
-    return data.get("props", {}).get("pageProps", {}).get("previewDeathNotice", {})
+    return data.get("props", {}).get("pageProps", {}).get("previewDeathNotice") or {}
 
 
 def _format_search_results(data: dict) -> str:
@@ -233,8 +233,8 @@ def _format_detail(data: dict) -> str:
     if counties:
         locs = []
         for c in counties:
-            town = c.get("town", {}).get("name", "")
-            county = c.get("county", {}).get("name", "")
+            town = (c.get("town") or {}).get("name", "")
+            county = (c.get("county") or {}).get("name", "")
             locs.append(f"{town}, {county}".strip(", "))
         lines.append(f"Location(s): {' / '.join(locs)}")
 
